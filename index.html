@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start Here | Monthly Budget Planner</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --green-mid: #bbf7d0;
+      --green-dark: #14532d;
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-700: #374151;
+      --gray-900: #111827;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-700);
+      line-height: 1.7;
+      padding: 24px 16px 60px;
+      font-size: 15px;
+    }
+
+    .card {
+      background: #fff;
+      max-width: 700px;
+      margin: 0 auto;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #052e16 0%, #14532d 40%, #166534 100%);
+      padding: 44px 36px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -30px;
+      width: 260px; height: 260px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 50%;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #86efac;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero p {
+      color: #bbf7d0;
+      font-size: 15px;
+      max-width: 540px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #d1fae5;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* TOC */
+    .toc {
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 20px 36px;
+    }
+    .toc-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 10px;
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .toc-links a {
+      font-size: 12px;
+      color: var(--green);
+      text-decoration: none;
+      background: var(--green-light);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    .toc-links a:hover {
+      background: var(--green);
+      color: #fff;
+    }
+
+    /* Body content */
+    .body {
+      padding: 36px;
+    }
+
+    /* Section */
+    section {
+      margin-bottom: 44px;
+    }
+    section:last-child { margin-bottom: 0; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .section-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .icon-green { background: var(--green-light); }
+    .icon-blue  { background: var(--blue-light); }
+    .icon-amber { background: var(--amber-light); }
+    .icon-red   { background: var(--red-light); }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+    h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin: 22px 0 10px;
+    }
+    h3:first-of-type { margin-top: 0; }
+
+    p { margin-bottom: 12px; color: var(--gray-700); }
+    p:last-child { margin-bottom: 0; }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--gray-200);
+      margin: 44px 0;
+    }
+
+    /* Callout boxes */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .callout-green  { background: var(--green-light); border-left: 3px solid var(--green); }
+    .callout-amber  { background: var(--amber-light); border-left: 3px solid var(--amber); }
+    .callout-blue   { background: var(--blue-light);  border-left: 3px solid var(--blue); }
+    .callout-red    { background: var(--red-light);   border-left: 3px solid var(--red); }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .callout-green .callout-title  { color: var(--green); }
+    .callout-amber .callout-title  { color: var(--amber); }
+    .callout-blue  .callout-title  { color: var(--blue); }
+    .callout-red   .callout-title  { color: var(--red); }
+
+    .callout p { margin: 0; color: inherit; }
+
+    /* Steps */
+    .steps {
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .step-num {
+      counter-increment: step;
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-num::before { content: counter(step); }
+    .step-body { font-size: 14px; }
+    .step-body strong { color: var(--gray-900); }
+
+    /* Tips list */
+    .tips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tip-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+    .tip-dot {
+      width: 8px; height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    /* Quick Win box */
+    .quickwin {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin: 16px 0;
+    }
+    .quickwin-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .quickwin p {
+      font-size: 14px;
+      color: #166534;
+      margin: 0;
+    }
+    .quickwin strong { color: #14532d; }
+
+    /* Upsell block */
+    .upsell {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 22px 24px;
+      text-align: center;
+    }
+    .upsell h2 {
+      font-size: 18px;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+    .upsell p {
+      color: #1e40af;
+      font-size: 14px;
+      max-width: 460px;
+      margin: 0 auto 16px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn-green {
+      background: var(--green);
+    }
+    .btn-green:hover { background: #15803d; }
+    .no-pressure {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 10px !important;
+      font-style: italic;
+    }
+
+    /* Support block */
+    .support {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .support p { color: var(--gray-500); font-size: 14px; }
+    .support .sign {
+      font-size: 14px;
+      color: var(--gray-700);
+      margin-top: 16px;
+      font-style: italic;
+    }
+    .support .sign strong { color: var(--gray-900); font-style: normal; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray-400);
+      padding: 20px 36px 28px;
+      border-top: 1px solid var(--gray-100);
+    }
+
+    @media (max-width: 480px) {
+      .body { padding: 24px 20px; }
+      .hero { padding: 32px 20px 28px; }
+      .toc { padding: 16px 20px; }
+      .footer { padding: 16px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Post-Purchase Guide</div>
+    <h1>📊 Welcome to Your Monthly Budget Planner!</h1>
+    <p>Everything you need to get started, stay consistent, and take real control of your finances — step by step.</p>
+    <div class="hero-pills">
+      <span class="pill">🔒 Privacy-First</span>
+      <span class="pill">📴 Offline-Ready</span>
+      <span class="pill">🎯 Goal-Focused</span>
+      <span class="pill">⚡ Beginner-Friendly</span>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <nav class="toc">
+    <div class="toc-label">Jump to section</div>
+    <div class="toc-links">
+      <a href="#welcome">Welcome</a>
+      <a href="#quickwin">Quick Win</a>
+      <a href="#getting-started">Getting Started</a>
+      <a href="#expenses">Expenses &amp; Bills</a>
+      <a href="#goals">Savings &amp; Goals</a>
+      <a href="#privacy">Privacy &amp; Data</a>
+      <a href="#tips">Budgeting Tips</a>
+      <a href="#upsell">Next Level</a>
+      <a href="#support">Support</a>
+    </div>
+  </nav>
+
+  <div class="body">
+
+    <!-- SECTION 1: WELCOME -->
+    <section id="welcome">
+      <div class="section-header">
+        <div class="section-icon icon-green">📊</div>
+        <h2>You Made a Great Decision</h2>
+      </div>
+      <p>Welcome! This planner was built to give you something most budgeting tools don't: <strong>simplicity without sacrifice</strong>. You get a full picture of your money — income, spending, bills, and savings — all in one clean, easy-to-use spreadsheet.</p>
+      <p>Best of all, <strong>your data never leaves your device.</strong> No accounts, no cloud sync, no subscriptions — just you and your numbers, completely private and always accessible offline.</p>
+      <p>Whether you're building your first budget or getting back on track, this planner is designed to meet you exactly where you are. Use this guide to get familiar with every feature, and refer back anytime.</p>
+      <div class="callout callout-green">
+        <div class="callout-title">💚 What this planner helps you do</div>
+        <p>See your full financial picture at a glance, track spending by category, manage bills and due dates, set and track savings goals, and build the habit of reviewing your money regularly.</p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 2: QUICK WIN -->
+    <section id="quickwin">
+      <div class="section-header">
+        <div class="section-icon icon-amber">⚡</div>
+        <h2>90-Second Quick Win</h2>
+      </div>
+      <p>Before you read anything else — <strong>open your spreadsheet file right now</strong> and do this one thing:</p>
+
+      <div class="quickwin">
+        <div class="quickwin-label">🎯 Your First Action</div>
+        <p>Go to the <strong>SETTINGS tab</strong> and enter your actual monthly income target. This single step calibrates the entire planner to your real numbers — every chart, every balance, every savings projection will reflect <em>your</em> life from this moment forward.</p>
+      </div>
+
+      <p>That's it. You just made the planner yours. Now the rest of the setup will feel natural.</p>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">🧠 Coach Tip — Variable Income?</div>
+        <p>If your income changes month to month (freelance, gig work, commissions), don't guess high. Enter a <strong>conservative average</strong> — ideally the lowest month you'd realistically expect. It's much better to plan for less and finish with surplus than to overshoot and feel behind.</p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 3: GETTING STARTED -->
+    <section id="getting-started">
+      <div class="section-header">
+        <div class="section-icon icon-green">🏁</div>
+        <h2>Getting Started: Setting Up Your Budget</h2>
+      </div>
+
+      <h3>Understanding the Dashboard</h3>
+      <p>The <strong>Dashboard tab</strong> is your home base. Every time you open the planner, start here. It shows you:</p>
+      <div class="tips-list">
+        <div class="tip-item"><div class="tip-dot"></div><div><strong>Total Income</strong> — what you've set as your monthly target</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div><strong>Total Expenses</strong> — all spending and bills combined</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div><strong>Remaining Balance</strong> — how much you have left after expenses</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div><strong>Savings Progress</strong> — visual progress toward your goals</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div><strong>Spending Breakdown Charts</strong> — see where your money actually goes</div></div>
+      </div>
+      <p style="margin-top:14px;">Navigate between sections using the <strong>tabs</strong> at the bottom (or top, depending on your spreadsheet app). Each tab handles a specific function — Income, Expenses, Bills, Savings, and Notes.</p>
+
+      <h3>Inputting Your Income</h3>
+      <p>Head to the <strong>Income tab</strong> to add all your income sources for the month.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-body">Click on the first empty row in the Income section.</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">Enter the <strong>income source name</strong> (e.g., "Main Job", "Freelance", "Side Hustle").</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">Enter the <strong>amount</strong> in the corresponding column.</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">Repeat for each income stream. The <strong>Dashboard will update automatically.</strong></div></div>
+      </div>
+      <div class="callout callout-blue">
+        <div class="callout-title">💡 Pro Tip</div>
+        <p>Include <em>all</em> money coming in — salary, side income, transfers, even small recurring sources. The more complete your picture, the more useful your budget becomes.</p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 4: EXPENSES & BILLS -->
+    <section id="expenses">
+      <div class="section-header">
+        <div class="section-icon icon-amber">💸</div>
+        <h2>Managing Your Money: Expenses &amp; Bills</h2>
+      </div>
+
+      <h3>Tracking Expenses</h3>
+      <p>Go to the <strong>Expenses tab</strong> to log your day-to-day spending. This is the section you'll update most often — ideally weekly.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-body">Enter the <strong>expense name</strong> (e.g., "Groceries", "Uber", "Lunch Out").</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">Select or type a <strong>category</strong> (e.g., Food, Transport, Entertainment). Consistent categories are key — they power the charts.</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">Enter the <strong>amount spent</strong>.</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">Check the <strong>Dashboard</strong> — your spending chart will reflect the new entry.</div></div>
+      </div>
+      <p>The dashboard charts break your spending down visually by category, so you can see at a glance if you're overspending in any area.</p>
+
+      <h3>Handling Bills</h3>
+      <p>The <strong>Bills tab</strong> is designed for recurring, fixed payments — rent, subscriptions, utilities, loan repayments, etc.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-body">Enter the <strong>bill name</strong> and <strong>amount due</strong>.</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">Set the <strong>due date</strong> so the planner can track timing.</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">Once paid, <strong>mark it as paid</strong> in the status column.</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">Watch for <strong>status indicators</strong>: bills will be flagged as <em>Overdue</em>, <em>Due Soon</em>, or <em>Paid</em> automatically based on the date.</div></div>
+      </div>
+      <div class="callout callout-amber">
+        <div class="callout-title">⚠️ Don't Forget</div>
+        <p>Bills are separate from expenses. Add your rent, subscriptions, and loan payments here — not in the Expenses tab — so your dashboard can separate fixed obligations from flexible spending.</p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 5: SAVINGS & NOTES -->
+    <section id="goals">
+      <div class="section-header">
+        <div class="section-icon icon-green">🎯</div>
+        <h2>Achieving Your Goals: Savings &amp; Notes</h2>
+      </div>
+
+      <h3>Setting Savings Goals</h3>
+      <p>The <strong>Savings tab</strong> is where your goals come to life. Whether it's an emergency fund, a vacation, or a big purchase — track it here.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-body">Enter a <strong>goal name</strong> (e.g., "Emergency Fund", "New Laptop", "Holiday Trip").</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">Enter your <strong>target amount</strong> — the total you want to reach.</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">Enter how much you've <strong>saved so far</strong>. Update this each month as you contribute.</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">A <strong>visual progress bar</strong> will show how close you are to each goal.</div></div>
+      </div>
+      <p>As you get closer to 100%, you may see a motivational message appear — a little celebration for your progress. Keep going! 🎉</p>
+
+      <h3>Using the Notes Section</h3>
+      <p>The <strong>Notes tab</strong> is your financial journal. Use it for:</p>
+      <div class="tips-list">
+        <div class="tip-item"><div class="tip-dot"></div><div>Monthly reflections — what went well, what to improve</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div>Reminders to yourself about upcoming costs or plans</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div>Tracking patterns ("Spent too much on food in March")</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div>Noting life changes that affect your budget</div></div>
+      </div>
+      <div class="callout callout-green">
+        <div class="callout-title">💾 Autosave</div>
+        <p>Your notes (and all other data) are saved automatically within your spreadsheet file whenever you save the file. Make it a habit to save the file after each session — Ctrl+S (or Cmd+S on Mac).</p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 6: DATA MANAGEMENT & PRIVACY -->
+    <section id="privacy">
+      <div class="section-header">
+        <div class="section-icon icon-blue">🔐</div>
+        <h2>Data Management &amp; Privacy</h2>
+      </div>
+
+      <h3>Exporting Your Data</h3>
+      <p>Your planner is a spreadsheet, which means exporting is straightforward. To back up or share your data:</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-body">Use <strong>File → Save As</strong> to save a backup copy at any time (e.g., "Budget_June_2025.xlsx").</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">To export as PDF (for printing or sharing): <strong>File → Export → PDF</strong>.</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-body">For further analysis, you can copy any tab's data into another tool — all data is in standard spreadsheet format.</div></div>
+      </div>
+
+      <h3>Resetting Your Data</h3>
+      <p>Want to start completely fresh? You can clear all entries manually by selecting and deleting the data rows in each tab (Income, Expenses, Bills, Savings, Notes).</p>
+      <div class="callout callout-red">
+        <div class="callout-title">⛔ Warning — This Cannot Be Undone</div>
+        <p>Deleting your data is <strong>permanent and irreversible.</strong> Before clearing anything, <strong>save a backup copy first</strong> using File → Save As. That way, you'll always have a record of your previous data if you need it.</p>
+      </div>
+
+      <h3>🔒 Privacy-First Reminder</h3>
+      <p>Your financial data is <strong>100% yours.</strong> This planner is an offline file — it does not connect to the internet, does not sync to any server, and does not share your data with anyone, ever. It lives only on your device and in any manual backups you create.</p>
+      <div class="callout callout-green">
+        <div class="callout-title">✅ Your Privacy Guaranteed</div>
+        <p>No accounts. No cloud. No tracking. Nothing is uploaded or transmitted. Just your file, on your machine, under your control.</p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 7: TIPS -->
+    <section id="tips">
+      <div class="section-header">
+        <div class="section-icon icon-amber">💡</div>
+        <h2>Tips for Effective Budgeting</h2>
+      </div>
+      <p>Using the tool is step one. Building the <em>habit</em> is what creates lasting change. Here's what works:</p>
+      <div class="tips-list" style="gap:14px; margin-top:16px;">
+        <div class="tip-item">
+          <div class="tip-dot"></div>
+          <div><strong>Update weekly, not monthly.</strong> Spending 5 minutes every week keeps your data fresh and prevents the overwhelm of a big monthly catch-up. Pick a consistent day — Sunday evenings work great.</div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-dot"></div>
+          <div><strong>Be honest with your categories.</strong> It's tempting to label a dinner out as "groceries." Don't. Accurate categories are what make the charts actually useful. Be your own honest accountant.</div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-dot"></div>
+          <div><strong>Celebrate small wins.</strong> Paid off a bill? Hit a savings milestone? Spent less than usual this month? Acknowledge it. Progress is progress, and momentum builds on recognition.</div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-dot"></div>
+          <div><strong>Adjust as life changes.</strong> Your budget isn't fixed — it's a living document. Got a raise? Update income. New subscription? Add it to bills. A budget that reflects reality is always more useful than a perfect one that's out of date.</div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-dot"></div>
+          <div><strong>Don't chase perfection.</strong> Some months you'll overspend. That's okay. The goal isn't a perfect budget — it's a clear view of where your money goes so you can make intentional choices. Keep showing up.</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 8: UPSELL -->
+    <section id="upsell">
+      <div class="upsell">
+        <h2>🔍 Ready for the Big Picture?</h2>
+        <p>The Monthly Budget Planner gives you month-by-month control. To zoom out and build a system that breaks the paycheck-to-paycheck cycle for good, check out the <strong>Paycheck-to-Paycheck Escape Plan</strong>.</p>
+        <a href="https://selar.co/paycheck-to-paycheck-escape-plan" target="_blank" rel="noopener" class="btn">👉 See the Paycheck-to-Paycheck Escape Plan →</a>
+        <p class="no-pressure">No pressure. Master this planner first if you prefer.</p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 9: SUPPORT -->
+    <section id="support">
+      <div class="support">
+        <div style="font-size:28px; margin-bottom:12px;">🙏</div>
+        <h2 style="font-size:17px; margin-bottom:10px;">Support This Project</h2>
+        <p>A lot of thought, care, and time went into building this planner for you. If it's been helpful, you can show some love here — it means the world and keeps this kind of work going.</p>
+        <a href="https://selar.com/showlove/jemo" target="_blank" rel="noopener" class="btn btn-green" style="margin-top:14px; display:inline-block;">💙 Show Love &amp; Support →</a>
+        <p class="sign">Thank you for trusting me with your finances. You've got this.<br /><strong>— Jimmy</strong></p>
+      </div>
+    </section>
+
+  </div><!-- /body -->
+
+  <div class="footer">
+    Monthly Budget Planner · Post-Purchase Guide · All data stays on your device &amp; is never shared.
+  </div>
+
+</div><!-- /card -->
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
